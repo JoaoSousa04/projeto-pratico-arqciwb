@@ -116,6 +116,123 @@
   outline-offset: 3px;
 }
 
+#galactic-archive .ga-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  min-height: 76px;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid #343b48;
+  background-color: #090b10;
+}
+
+#galactic-archive .ga-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+#galactic-archive .ga-wordmark img {
+  display: block;
+  width: 59px;
+  height: auto;
+}
+
+#galactic-archive .ga-brand-name {
+  padding-inline-start: 0.8rem;
+  border-inline-start: 1px solid #343b48;
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+#galactic-archive .ga-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+#galactic-archive .ga-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+#galactic-archive .ga-tabs a:hover {
+  color: var(--emphasis);
+}
+#galactic-archive .ga-tabs [aria-current="page"] {
+  border-bottom-color: var(--emphasis);
+  color: var(--emphasis);
+}
+
+#galactic-archive .ga-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.25rem;
+}
+
+#galactic-archive .ga-hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+#galactic-archive .ga-hero-actions .ga-primary {
+  padding: 0.5rem 0.8rem;
+  border-radius: 4px;
+  background-color: var(--emphasis);
+  color: var(--background);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#galactic-archive .ga-hero-actions .ga-primary:hover {
+  background-color: #fff0a5;
+}
+
+#galactic-archive .ga-hero-actions a:focus-visible {
+  outline: 2px solid var(--emphasis);
+  outline-offset: 4px;
+}
+
+#galactic-archive .ga-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid #343b48;
+  color: #c1c7d1;
+  font-size: 0.875rem;
+}
+
+#galactic-archive .ga-footer p {
+  margin: 0;
+}
+
+#galactic-archive .ga-footer a {
+  text-underline-offset: 0.22em;
+}
+
+#galactic-archive .ga-footer a:focus-visible {
+  outline: 2px solid var(--emphasis);
+  outline-offset: 3px;
+}
+
 @media (max-width: 560px) {
   #galactic-archive .ga-hero {
     align-items: end;
