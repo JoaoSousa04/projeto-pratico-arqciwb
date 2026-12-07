@@ -42,6 +42,7 @@
   align-items: center;
   min-height: clamp(25rem, 55vw, 34rem);
   background-color: var(--background);
+  overflow: hidden;
 }
 
 #galactic-archive .ga-hero-image {
@@ -229,6 +230,39 @@
 }
 
 #galactic-archive .ga-footer a:focus-visible {
+  outline: 2px solid var(--emphasis);
+  outline-offset: 3px;
+}
+
+#galactic-archive .ga-hero-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+#galactic-archive .ga-hero-controls button {
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #697586;
+  border-radius: 4px;
+  background-color: #13171f;
+  color: var(--text);
+  font: inherit;
+}
+
+#galactic-archive .ga-hero-controls button:hover {
+  border-color: var(--emphasis);
+}
+
+#galactic-archive .ga-hero-controls button[aria-pressed="true"] {
+  border-color: var(--emphasis);
+  background-color: var(--emphasis);
+  color: var(--background);
+  font-weight: 700;
+}
+
+#galactic-archive .ga-hero-controls button:focus-visible {
   outline: 2px solid var(--emphasis);
   outline-offset: 3px;
 }
