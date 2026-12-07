@@ -1,0 +1,28 @@
+#galactic-archive {
+  --background: #080a0e;
+  --text: #edf2f8;
+  --emphasis: #ffdb59;
+
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+#galactic-archive h1,
+#galactic-archive h2 {
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  font-weight: 700;
+}
+
+#galactic-archive a {
+  color: var(--text);
+}
+
+#galactic-archive a[aria-current="page"] {
+  color: var(--emphasis);
+  text-decoration: underline;
+}
+
+#galactic-archive .ga-frame {
+  padding-inline: clamp(0.9rem, 4vw, 3.25rem);
+}

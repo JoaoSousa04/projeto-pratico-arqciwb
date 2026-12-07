@@ -1,54 +1,105 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Início | Arquivo Galáctico</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Início | Arquivo Galáctico</title>
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
       rel="stylesheet"
       integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
       crossorigin="anonymous"
     />
-</head>
-<body>
-<div id="galactic-archive">
-  <a class="visually-hidden-focusable p-2" href="#conteudo">Pular para o conteúdo</a>
-  <header class="ga-header ga-frame">
-    <div class="ga-brand"><span class="ga-wordmark"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Star_Wars_Logo.svg" alt="Star Wars" width="92" height="56"></span><span class="ga-brand-name">Arquivo Galáctico</span></div>
-    <nav class="ga-tabs" aria-label="Navegação principal">
-      <a href="./index.html" aria-current="page">Início</a>
-      <a href="./pages/characters.html">Personagens</a>
-      <a href="./pages/planets.html">Planetas</a>
-      <a href="./pages/vehicles.html">Veículos</a>
-    </nav>
-  </header>
-<main id="conteudo" tabindex="-1">
-  <section class="ga-hero ga-frame" aria-labelledby="ga-feature-title">
-    <img class="ga-hero-image" src="https://lumiere-a.akamaihd.net/v1/images/tatooine-main_9542b896.jpeg?region=165%2C0%2C949%2C534" alt="" fetchpriority="high">
-    <div class="ga-hero-copy">
-      <p class="ga-kicker">STAR WARS / ENCICLOPÉDIA</p>
-      <h1 id="ga-feature-title">Arquivo Galáctico</h1>
-      <p>Explore os personagens, os mundos e os veículos de Star Wars. Na imagem, Tatooine é o ponto de partida.</p>
-      <div class="ga-hero-actions">
-        <a class="ga-primary" href="./pages/planets.html">Explorar planetas</a>
-        <a href="#colecoes">Ver catálogo <span aria-hidden="true">↓</span></a>
-      </div>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Inter:wght@400;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="./css/home.css" />
+  </head>
+  <body>
+    <div id="galactic-archive">
+      <a class="visually-hidden-focusable p-2" href="#conteudo"
+        >Pular para o conteúdo</a
+      >
+      <header class="ga-header ga-frame">
+        <div class="ga-brand">
+          <span class="ga-wordmark"
+            ><img
+              src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Star_Wars_Logo.svg"
+              alt="Star Wars"
+              width="92"
+              height="56" /></span
+          ><span class="ga-brand-name">Arquivo Galáctico</span>
+        </div>
+        <nav class="ga-tabs" aria-label="Navegação principal">
+          <a href="./index.html" aria-current="page">Início</a>
+          <a href="./pages/characters.html">Personagens</a>
+          <a href="./pages/planets.html">Planetas</a>
+          <a href="./pages/vehicles.html">Veículos</a>
+        </nav>
+      </header>
+      <main id="conteudo" tabindex="-1">
+        <section class="ga-hero ga-frame" aria-labelledby="ga-feature-title">
+          <img
+            class="ga-hero-image"
+            src="https://lumiere-a.akamaihd.net/v1/images/tatooine-main_9542b896.jpeg?region=165%2C0%2C949%2C534"
+            alt=""
+            fetchpriority="high"
+          />
+          <div class="ga-hero-copy">
+            <p class="ga-kicker">STAR WARS / ENCICLOPÉDIA</p>
+            <h1 id="ga-feature-title">Arquivo Galáctico</h1>
+            <p>
+              Explore os personagens, os mundos e os veículos de Star Wars. Na
+              imagem, Tatooine é o ponto de partida.
+            </p>
+            <div class="ga-hero-actions">
+              <a class="ga-primary" href="./pages/planets.html"
+                >Explorar planetas</a
+              >
+              <a href="#colecoes"
+                >Ver catálogo <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </div>
+        </section>
+        <section
+          class="ga-catalog ga-frame"
+          id="colecoes"
+          aria-labelledby="ga-home-collections"
+        >
+          <h2 id="ga-home-collections">Escolha uma coleção</h2>
+          <div class="ga-grid">
+            <a class="ga-collection-link" href="./pages/characters.html"
+              ><strong>Personagens</strong
+              ><span>Jedi, líderes e outros protagonistas da galáxia.</span></a
+            >
+            <a class="ga-collection-link" href="./pages/planets.html"
+              ><strong>Planetas</strong
+              ><span
+                >Climas, terrenos e habitantes de mundos como Tatooine.</span
+              ></a
+            >
+            <a class="ga-collection-link" href="./pages/vehicles.html"
+              ><strong>Veículos</strong
+              ><span>Transportes, tripulações e capacidades.</span></a
+            >
+          </div>
+        </section>
+      </main>
+      <footer class="ga-footer ga-frame">
+        <p>Arquivo Galáctico · Projeto acadêmico independente</p>
+        <p>
+          Dados <a href="https://swapi.dev/documentation">SWAPI</a> · Imagens
+          <a href="https://www.starwars.com/databank"
+            >Star Wars Databank / Lucasfilm</a
+          >
+          ·
+          <a href="https://commons.wikimedia.org/wiki/File:Star_Wars_Logo.svg"
+            >Crédito do logotipo</a
+          >
+        </p>
+      </footer>
     </div>
-  </section>
-  <section class="ga-catalog ga-frame" id="colecoes" aria-labelledby="ga-home-collections">
-    <h2 id="ga-home-collections">Escolha uma coleção</h2>
-    <div class="ga-grid">
-      <a class="ga-collection-link" href="./pages/characters.html"><strong>Personagens</strong><span>Jedi, líderes e outros protagonistas da galáxia.</span></a>
-      <a class="ga-collection-link" href="./pages/planets.html"><strong>Planetas</strong><span>Climas, terrenos e habitantes de mundos como Tatooine.</span></a>
-      <a class="ga-collection-link" href="./pages/vehicles.html"><strong>Veículos</strong><span>Transportes, tripulações e capacidades.</span></a>
-    </div>
-  </section>
-</main>
-  <footer class="ga-footer ga-frame">
-    <p>Arquivo Galáctico · Projeto acadêmico independente</p>
-    <p>Dados <a href="https://swapi.dev/documentation">SWAPI</a> · Imagens <a href="https://www.starwars.com/databank">Star Wars Databank / Lucasfilm</a> · <a href="https://commons.wikimedia.org/wiki/File:Star_Wars_Logo.svg">Crédito do logotipo</a></p>
-  </footer>
-</div>
-</body>
+  </body>
 </html>
