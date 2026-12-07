@@ -3,7 +3,7 @@
   --text: #edf2f8;
   --emphasis: #ffdb59;
 
-  background-color: var(--fundo);
+  background-color: var(--background);
   color: var(--texto);
   font-family: "Inter", system-ui, sans-serif;
 }
