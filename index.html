@@ -45,21 +45,50 @@
             src="https://lumiere-a.akamaihd.net/v1/images/tatooine-main_9542b896.jpeg?region=165%2C0%2C949%2C534"
             alt=""
             fetchpriority="high"
+            data-feature-image
           />
           <div class="ga-hero-copy">
             <p class="ga-kicker">STAR WARS / ENCICLOPÉDIA</p>
             <h1 id="ga-feature-title">Arquivo Galáctico</h1>
-            <p>
+            <p data-feature-description>
               Explore os personagens, os mundos e os veículos de Star Wars. Na
               imagem, Tatooine é o ponto de partida.
             </p>
             <div class="ga-hero-actions">
-              <a class="ga-primary" href="./pages/planets.html"
+              <a
+                class="ga-primary"
+                href="./pages/planets.html"
+                data-feature-link
                 >Explorar planetas</a
               >
               <a href="#colecoes"
                 >Ver catálogo <span aria-hidden="true">↓</span></a
               >
+            </div>
+
+            <div
+              class="ga-hero-controls"
+              role="group"
+              aria-label="Destaques da home"
+              hidden
+            >
+              <button type="button" data-feature="planets" aria-pressed="true">
+                Tatooine
+              </button>
+              <button
+                type="button"
+                data-feature="characters"
+                aria-pressed="false"
+              >
+                Luke Skywalker
+              </button>
+              <button
+                type="button"
+                data-feature="vehicles"
+                aria-pressed="false"
+              >
+                Sand Crawler
+              </button>
             </div>
           </div>
         </section>
@@ -101,5 +130,7 @@
         </p>
       </footer>
     </div>
+
+    <script src="./js/home.js" defer></script>
   </body>
 </html>
