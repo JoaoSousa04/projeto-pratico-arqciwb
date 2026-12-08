@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="../css/site.css" />
     <link rel="stylesheet" href="../css/catalog.css" />
   </head>
-  <body id="catalog-site" class="character-catalog" data-bs-theme="dark">
+  <body id="catalog-site" class="catalog-page" data-bs-theme="dark">
     <header class="ga-header ga-frame">
       <div class="ga-brand">
         <span class="ga-wordmark"
@@ -37,9 +37,9 @@
     </header>
     <main class="ga-frame">
       <h1>Personagens</h1>
-      <p class="character-intro">Explore os perfis de pilotos, líderes e Jedi da galáxia.</p>
-      <div class="character-tools" role="search" aria-label="Busca de personagens">
-        <div class="character-search-field">
+      <p class="catalog-intro">Explore os perfis de pilotos, líderes e Jedi da galáxia.</p>
+      <div class="catalog-tools" role="search" aria-label="Busca de personagens">
+        <div class="catalog-search-field">
           <label for="character-search" class="form-label">Buscar por nome</label>
           <input id="character-search" class="form-control" type="search" disabled />
         </div>
@@ -50,59 +50,53 @@
             <option value="name">Nome de A a Z</option>
           </select>
         </div>
-        <button id="character-clear" class="btn character-action" type="button" disabled>
+        <button id="character-clear" class="btn catalog-action" type="button" disabled>
           Limpar busca
         </button>
       </div>
 
-      <p id="character-status" role="status">Carregando personagens…</p>
+      <p id="character-status" class="catalog-status" role="status">Carregando personagens…</p>
+      <button id="character-retry" class="btn catalog-action mb-3" type="button" hidden>
+        Tentar novamente
+      </button>
       <div
         id="character-list"
         class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3"
       ></div>
       <nav
-        class="character-pagination"
+        class="catalog-pagination"
         aria-label="Paginação de personagens"
         hidden
       >
-        <div class="character-page-controls">
-          <button id="character-prev" type="button" class="btn character-action" disabled>
+        <div class="catalog-page-controls">
+          <button id="character-prev" type="button" class="btn catalog-action" disabled>
             <span aria-hidden="true">←</span> Anterior
           </button>
-          <div id="character-page-numbers" role="group" aria-label="Números de página"></div>
-          <button id="character-next" type="button" class="btn character-action" disabled>
+          <div id="character-page-numbers" class="catalog-page-numbers" role="group" aria-label="Números de página"></div>
+          <button id="character-next" type="button" class="btn catalog-action" disabled>
             Próxima <span aria-hidden="true">→</span>
           </button>
         </div>
-        <label class="character-page-picker" hidden>
+        <label class="catalog-page-picker" hidden>
           Ir à página
           <select id="character-page-select" class="form-select"></select>
         </label>
       </nav>
       <template id="character-card-template">
         <div class="col">
-          <article class="card character-card h-100">
-            <div class="character-card-media">
+          <article class="card catalog-card h-100">
+            <div class="catalog-card-media">
               <span aria-hidden="true">Retrato indisponível</span>
               <img data-card-portrait alt="" loading="lazy" hidden />
             </div>
             <div class="card-body">
-              <p class="character-record-id" data-card-id></p>
-              <h2 class="card-title h5" data-character-name></h2>
-              <dl class="character-card-facts mb-0">
-                <div>
-                  <dt>Altura</dt>
-                  <dd data-character-height></dd>
-                </div>
-                <div>
-                  <dt>Nascimento</dt>
-                  <dd data-character-birth-year></dd>
-                </div>
-              </dl>
+              <p class="catalog-record-id" data-card-id></p>
+              <h2 class="card-title h5" data-card-name></h2>
+              <dl class="catalog-card-facts mb-0" data-card-facts></dl>
 
               <button
                 type="button"
-                class="btn character-action"
+                class="btn catalog-action"
                 data-bs-toggle="modal"
                 data-bs-target="#characterModal"
               >
@@ -134,52 +128,29 @@
       aria-labelledby="characterModalTitle"
       aria-hidden="true"
     >
-      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable character-modal">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable catalog-modal">
         <div class="modal-content">
-          <img class="character-modal-portrait" data-modal-portrait alt="" hidden />
+          <img class="catalog-modal-portrait" data-modal-portrait alt="" hidden />
           <div class="modal-header">
             <div>
-              <p class="character-record-id" data-modal-id></p>
+              <p class="catalog-record-id" data-modal-id></p>
               <h2 class="modal-title" id="characterModalTitle">Detalhes do personagem</h2>
             </div>
             <button
               type="button"
-              class="btn character-action"
+              class="btn catalog-action"
               data-bs-dismiss="modal"
             >
               Fechar
             </button>
           </div>
           <div class="modal-body">
-            <p class="character-summary" data-modal-summary hidden></p>
-            <dl class="character-details mb-0">
-              <dt>Altura</dt>
-              <dd data-character-field="height" data-unit=" cm"></dd>
-
-              <dt>Massa</dt>
-              <dd data-character-field="mass" data-unit=" kg"></dd>
-
-              <dt>Nascimento</dt>
-              <dd data-character-field="birth_year"></dd>
-
-              <dt>Cor dos olhos</dt>
-              <dd data-character-field="eye_color"></dd>
-
-              <dt>Cor do cabelo</dt>
-              <dd data-character-field="hair_color"></dd>
-
-              <dt>Cor da pele</dt>
-              <dd data-character-field="skin_color"></dd>
-
-              <dt>Gênero</dt>
-              <dd class="mb-0" data-character-field="gender"></dd>
-            </dl>
-            <details class="character-homeworld" data-modal-homeworld hidden>
-              <summary>Planeta natal</summary>
-              <a data-homeworld-link>Consultar planeta na SWAPI</a>
-            </details>
-            <a class="character-source" data-modal-source hidden>
-              Consultar no Databank <span aria-hidden="true">↗</span>
+            <p class="catalog-summary" data-modal-summary hidden></p>
+            <dl class="catalog-details mb-0" data-modal-facts></dl>
+            <div data-modal-sections></div>
+            <a class="catalog-source" data-modal-source hidden>
+              <span data-modal-source-label>Consultar no Databank</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -194,6 +165,9 @@
     ></script>
     <script src="../js/swapi.js" defer></script>
     <script src="../js/cache.js" defer></script>
+    <script src="../js/swapi-references.js" defer></script>
+    <script src="../js/databank.js" defer></script>
+    <script src="../js/catalog.js" defer></script>
     <script src="../js/characters.js" defer></script>
   </body>
 </html>

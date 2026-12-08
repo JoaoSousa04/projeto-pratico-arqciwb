@@ -1,35 +1,34 @@
-const vehicles = {
-  sandCrawler: {
-    name: "Sand Crawler",
-    vehicleClass: "Sobre esteiras",
-    capacity: "30 passageiros",
-    crew: "46",
+setupCatalog({
+  key: "vehicle",
+  resource: "vehicles",
+  singular: "veículo",
+  plural: "veículos",
+  cardFields: [
+    ["vehicle_class", "Classe"],
+    ["passengers", "Passageiros"],
+  ],
+  facts: [
+    ["model", "Modelo"],
+    ["vehicle_class", "Classe"],
+    ["manufacturer", "Fabricante"],
+    ["length", "Comprimento", " m"],
+    ["crew", "Tripulação"],
+    ["passengers", "Passageiros"],
+    ["max_atmosphering_speed", "Velocidade atmosférica"],
+    ["cost_in_credits", "Custo", " créditos"],
+    ["cargo_capacity", "Capacidade de carga", " kg"],
+    ["consumables", "Autonomia de suprimentos"],
+  ],
+  relations: [
+    ["pilots", "Pilotos"],
+    ["films", "Filmes"],
+  ],
+  translations: {
+    wheeled: "Com rodas",
+    airspeeder: "Aeronave",
+    walker: "Andador",
+    repulsorcraft: "Veículo de repulsão",
+    speeder: "Speeder",
+    "sail barge": "Barca à vela",
   },
-  skyhopper: {
-    name: "T-16 skyhopper",
-    vehicleClass: "Aeronave",
-    capacity: "1 passageiro",
-    crew: "1",
-  },
-};
-
-const vehicleModal = document.getElementById("vehicleModal");
-const modalTitle = document.getElementById("vehicleModalTitle");
-const modalVehicleClass = document.getElementById("vehicleModalVehicleClass");
-const modalCapacity = document.getElementById("vehicleModalCapacity");
-const modalCrew = document.getElementById("vehicleModalCrew");
-
-vehicleModal.addEventListener("show.bs.modal", (event) => {
-  const vehicleKey = event.relatedTarget?.dataset.vehicle;
-  const vehicle = vehicles[vehicleKey];
-
-  if (!vehicle) {
-    event.preventDefault();
-    return;
-  }
-
-  modalTitle.textContent = vehicle.name;
-  modalVehicleClass.textContent = vehicle.vehicleClass;
-  modalCapacity.textContent = vehicle.capacity;
-  modalCrew.textContent = vehicle.crew;
 });

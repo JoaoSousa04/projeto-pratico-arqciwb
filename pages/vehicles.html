@@ -12,11 +12,12 @@
     />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Inter:wght@400;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;700&amp;display=swap"
     />
     <link rel="stylesheet" href="../css/site.css" />
+    <link rel="stylesheet" href="../css/catalog.css" />
   </head>
-  <body id="catalog-site" data-bs-theme="dark">
+  <body id="catalog-site" class="catalog-page" data-bs-theme="dark">
     <header class="ga-header ga-frame">
       <div class="ga-brand">
         <span class="ga-wordmark"
@@ -34,65 +35,77 @@
         <a href="./vehicles.html" aria-current="page">Veículos</a>
       </nav>
     </header>
-    <main class="container py-4">
+    <main class="ga-frame">
       <h1>Veículos</h1>
-      <div class="mb-4" role="search" aria-label="Busca de veículos">
-        <label for="vehicle-search" class="form-label">Buscar por nome</label>
-        <input id="vehicle-search" class="form-control" type="search" />
+      <p class="catalog-intro">Conheça os veículos que percorrem desertos, cidades e campos de batalha.</p>
+      <div class="catalog-tools" role="search" aria-label="Busca de veículos">
+        <div class="catalog-search-field">
+          <label for="vehicle-search" class="form-label">Buscar por nome</label>
+          <input id="vehicle-search" class="form-control" type="search" disabled />
+        </div>
+        <div>
+          <label for="vehicle-order" class="form-label">Ordenar por</label>
+          <select id="vehicle-order" class="form-select" disabled>
+            <option value="catalog">Ordem do catálogo</option>
+            <option value="name">Nome de A a Z</option>
+          </select>
+        </div>
+        <button id="vehicle-clear" class="btn catalog-action" type="button" disabled>
+          Limpar busca
+        </button>
       </div>
 
+      <p id="vehicle-status" class="catalog-status" role="status">Carregando veículos…</p>
+      <button id="vehicle-retry" class="btn catalog-action mb-3" type="button" hidden>
+        Tentar novamente
+      </button>
       <div
         id="vehicle-list"
         class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3"
+      ></div>
+      <nav
+        class="catalog-pagination"
+        aria-label="Paginação de veículos"
+        hidden
       >
+        <div class="catalog-page-controls">
+          <button id="vehicle-prev" type="button" class="btn catalog-action" disabled>
+            <span aria-hidden="true">←</span> Anterior
+          </button>
+          <div id="vehicle-page-numbers" class="catalog-page-numbers" role="group" aria-label="Números de página"></div>
+          <button id="vehicle-next" type="button" class="btn catalog-action" disabled>
+            Próxima <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <label class="catalog-page-picker" hidden>
+          Ir à página
+          <select id="vehicle-page-select" class="form-select"></select>
+        </label>
+      </nav>
+      <template id="vehicle-card-template">
         <div class="col">
-          <article class="card h-100">
+          <article class="card catalog-card h-100">
+            <div class="catalog-card-media">
+              <span aria-hidden="true">Imagem indisponível</span>
+              <img data-card-portrait alt="" loading="lazy" hidden />
+            </div>
             <div class="card-body">
-              <h2 class="card-title h5">Sand Crawler</h2>
-              <dl class="mb-0">
-                <dt>Classe</dt>
-                <dd>Sobre esteiras</dd>
-                <dt>Capacidade</dt>
-                <dd class="mb-0">30 passageiros</dd>
-              </dl>
+              <p class="catalog-record-id" data-card-id></p>
+              <h2 class="card-title h5" data-card-name></h2>
+              <dl class="catalog-card-facts mb-0" data-card-facts></dl>
 
               <button
                 type="button"
-                class="btn btn-outline-primary mt-3"
+                class="btn catalog-action"
                 data-bs-toggle="modal"
                 data-bs-target="#vehicleModal"
-                data-vehicle="sandCrawler"
               >
-                Ver detalhes
+                Ver detalhes <span aria-hidden="true">↗</span>
               </button>
             </div>
           </article>
         </div>
-
-        <div class="col">
-          <article class="card h-100">
-            <div class="card-body">
-              <h2 class="card-title h5">T-16 skyhopper</h2>
-              <dl class="mb-0">
-                <dt>Classe</dt>
-                <dd>Aeronave</dd>
-                <dt>Capacidade</dt>
-                <dd class="mb-0">1 passageiro</dd>
-              </dl>
-
-              <button
-                type="button"
-                class="btn btn-outline-primary mt-3"
-                data-bs-toggle="modal"
-                data-bs-target="#vehicleModal"
-                data-vehicle="skyhopper"
-              >
-                Ver detalhes
-              </button>
-            </div>
-          </article>
-        </div>
-      </div>
+      </template>
     </main>
     <footer class="ga-footer ga-frame">
       <p>Arquivo Galáctico · Projeto acadêmico independente</p>
@@ -115,31 +128,30 @@
       aria-labelledby="vehicleModalTitle"
       aria-hidden="true"
     >
-      <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable catalog-modal">
         <div class="modal-content">
+          <img class="catalog-modal-portrait" data-modal-portrait alt="" hidden />
           <div class="modal-header">
-            <h2 class="modal-title fs-5" id="vehicleModalTitle">
-              Detalhes do veículo
-            </h2>
-          </div>
-          <div class="modal-body">
-            <dl class="mb-0">
-              <dt>Classe</dt>
-              <dd id="vehicleModalVehicleClass"></dd>
-              <dt>Capacidade</dt>
-              <dd id="vehicleModalCapacity"></dd>
-              <dt>Tripulação</dt>
-              <dd class="mb-0" id="vehicleModalCrew"></dd>
-            </dl>
-          </div>
-          <div class="modal-footer">
+            <div>
+              <p class="catalog-record-id" data-modal-id></p>
+              <h2 class="modal-title" id="vehicleModalTitle">Detalhes do veículo</h2>
+            </div>
             <button
               type="button"
-              class="btn btn-secondary"
+              class="btn catalog-action"
               data-bs-dismiss="modal"
             >
               Fechar
             </button>
+          </div>
+          <div class="modal-body">
+            <p class="catalog-summary" data-modal-summary hidden></p>
+            <dl class="catalog-details mb-0" data-modal-facts></dl>
+            <div data-modal-sections></div>
+            <a class="catalog-source" data-modal-source hidden>
+              <span data-modal-source-label>Consultar no Databank</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </div>
@@ -151,6 +163,11 @@
       crossorigin="anonymous"
       defer
     ></script>
+    <script src="../js/swapi.js" defer></script>
+    <script src="../js/cache.js" defer></script>
+    <script src="../js/swapi-references.js" defer></script>
+    <script src="../js/databank.js" defer></script>
+    <script src="../js/catalog.js" defer></script>
     <script src="../js/vehicles.js" defer></script>
   </body>
 </html>

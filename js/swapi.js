@@ -1,9 +1,14 @@
 async function fetchCollection(endpoint) {
   const records = [];
+  const visitedPages = new Set();
   let pageUrl = endpoint;
   let expectedCount;
 
   while (pageUrl !== null) {
+    if (visitedPages.has(pageUrl)) {
+      throw new Error(`URL repetida na paginação da SWAPI: ${pageUrl}`);
+    }
+    visitedPages.add(pageUrl);
     const response = await fetch(pageUrl);
 
     if (!response.ok) {
@@ -14,8 +19,11 @@ async function fetchCollection(endpoint) {
 
     if (
       !Array.isArray(page.results) ||
-      !Number.isInteger(page.count) ||
-      (page.next !== null && typeof page.next !== "string")
+      !page.results.every((record) => typeof record?.name === "string") ||
+      !Number.isSafeInteger(page.count) ||
+      page.count < 0 ||
+      (expectedCount !== undefined && page.count !== expectedCount) ||
+      (page.next !== null && (typeof page.next !== "string" || !page.next.trim()))
     ) {
       throw new Error(`Resposta inesperada da SWAPI: ${pageUrl}`);
     }
