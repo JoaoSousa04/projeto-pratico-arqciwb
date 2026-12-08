@@ -31,3 +31,7 @@ O primeiro carregamento de cada coleção usa a internet para consultar a SWAPI.
 Os vínculos do modal exibem o nome ou título do registro relacionado e levam à SWAPI. A pesquisa editorial cruzou as três coleções com o sitemap do Databank e conferiu também nomes alternativos. O projeto inclui 164 resumos e 148 imagens. Quando uma fonte oficial oferece contexto sem uma imagem própria, a ficha mostra o resumo e mantém a indicação de imagem indisponível no cartão. Menções em outros verbetes e artigos oficiais têm um rótulo próprio no link da ficha.
 
 [SWAPI](https://swapi.dev/documentation) · [Star Wars Databank](https://www.starwars.com/databank) · [Logotipo de Star Wars](https://commons.wikimedia.org/wiki/File:Star_Wars_Logo.svg).
+
+## Autor
+
+João Sousa — GitHub [@JoaoSousa04](https://github.com/JoaoSousa04).
