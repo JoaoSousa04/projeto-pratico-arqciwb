@@ -20,7 +20,12 @@
             <a href="../index.html" class="nav-link">Início</a>
           </li>
           <li class="nav-item">
-            <a href="./characters.html" class="nav-link fw-semibold text-decoration-underline" aria-current="page">Personagens</a>
+            <a
+              href="./characters.html"
+              class="nav-link fw-semibold text-decoration-underline"
+              aria-current="page"
+              >Personagens</a
+            >
           </li>
           <li class="nav-item">
             <a href="./planets.html" class="nav-link">Planetas</a>
@@ -31,8 +36,17 @@
         </ul>
       </nav>
     </header>
-    <main>
+    <main class="container py-4">
       <h1>Personagens</h1>
+      <section class="mb-4" role="search" aria-label="Busca de Personagens">
+        <label for="character-search" class="form-label">Buscar por nome</label>
+        <input id="character-search" class="form-control" type="search" />
+      </section>
+
+      <section
+        id="character-list"
+        class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3"
+      ></section>
     </main>
     <footer>
       <p>Projeto acadêmico de Construção de Interfaces Web. Dados da SWAPI.</p>
