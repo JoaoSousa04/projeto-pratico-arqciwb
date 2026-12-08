@@ -10,25 +10,28 @@
       integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
       crossorigin="anonymous"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Inter:wght@400;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="../css/site.css" />
   </head>
-  <body>
-    <header class="container py-3">
-      <p>Star Wars</p>
-      <nav aria-label="Navegação principal">
-        <ul class="nav flex-wrap">
-          <li class="nav-item">
-            <a href="../index.html" class="nav-link">Início</a>
-          </li>
-          <li class="nav-item">
-            <a href="./characters.html" class="nav-link">Personagens</a>
-          </li>
-          <li class="nav-item">
-            <a href="./planets.html" class="nav-link">Planetas</a>
-          </li>
-          <li class="nav-item">
-            <a href="./vehicles.html" class="nav-link fw-semibold text-decoration-underline" aria-current="page">Veículos</a>
-          </li>
-        </ul>
+  <body id="catalog-site" data-bs-theme="dark">
+    <header class="ga-header ga-frame">
+      <div class="ga-brand">
+        <span class="ga-wordmark"
+          ><img
+            src="../img/Star_Wars_Logo.png"
+            alt="Star Wars"
+            width="92"
+            height="56" /></span
+        ><span class="ga-brand-name">Arquivo Galáctico</span>
+      </div>
+      <nav class="ga-tabs" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="./characters.html">Personagens</a>
+        <a href="./planets.html">Planetas</a>
+        <a href="./vehicles.html" aria-current="page">Veículos</a>
       </nav>
     </header>
     <main class="container py-4">
@@ -91,8 +94,18 @@
         </div>
       </div>
     </main>
-    <footer>
-      <p>Projeto acadêmico de Construção de Interfaces Web. Dados da SWAPI.</p>
+    <footer class="ga-footer ga-frame">
+      <p>Arquivo Galáctico · Projeto acadêmico independente</p>
+      <p>
+        Dados <a href="https://swapi.dev/documentation">SWAPI</a> · Imagens
+        <a href="https://www.starwars.com/databank"
+          >Star Wars Databank / Lucasfilm</a
+        >
+        ·
+        <a href="https://commons.wikimedia.org/wiki/File:Star_Wars_Logo.svg"
+          >Crédito do logotipo</a
+        >
+      </p>
     </footer>
 
     <div
