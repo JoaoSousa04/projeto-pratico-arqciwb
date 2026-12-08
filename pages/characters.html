@@ -63,6 +63,7 @@
                 class="btn btn-outline-primary mt-3"
                 data-bs-toggle="modal"
                 data-bs-target="#characterModal"
+                data-character="luke"
               >
                 Ver detalhes
               </button>
@@ -86,6 +87,7 @@
                 class="btn btn-outline-primary mt-3"
                 data-bs-toggle="modal"
                 data-bs-target="#characterModal"
+                data-character="leia"
               >
                 Ver detalhes
               </button>
@@ -103,6 +105,16 @@
                 <dt>Nascimento</dt>
                 <dd class="mb-0">41,9 BBY</dd>
               </dl>
+
+              <button
+                type="button"
+                class="btn btn-outline-primary mt-3"
+                data-bs-toggle="modal"
+                data-bs-target="#characterModal"
+                data-character="vader"
+              >
+                Ver detalhes
+              </button>
             </div>
           </article>
         </div>
@@ -129,15 +141,19 @@
           <div class="modal-body">
             <dl class="mb-0">
               <dt>Altura</dt>
-              <dd>172 cm</dd>
+              <dd id="characterModalHeight">172 cm</dd>
               <dt>Nascimento</dt>
-              <dd>19 BBY</dd>
+              <dd id="characterModalBirthYear">19 BBY</dd>
               <dt>Olhos</dt>
-              <dd class="mb-0">Azuis</dd>
+              <dd class="mb-0" id="characterModalEyeColor">Azuis</dd>
             </dl>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
               Fechar
             </button>
           </div>
@@ -151,5 +167,6 @@
       crossorigin="anonymous"
       defer
     ></script>
+    <script src="../js/characters.js" defer></script>
   </body>
 </html>
