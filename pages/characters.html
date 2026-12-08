@@ -10,118 +10,115 @@
       integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
       crossorigin="anonymous"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="../css/site.css" />
+    <link rel="stylesheet" href="../css/catalog.css" />
   </head>
-  <body>
-    <header class="container py-3">
-      <p>Star Wars</p>
-      <nav aria-label="Navegação principal">
-        <ul class="nav flex-wrap">
-          <li class="nav-item">
-            <a href="../index.html" class="nav-link">Início</a>
-          </li>
-          <li class="nav-item">
-            <a
-              href="./characters.html"
-              class="nav-link fw-semibold text-decoration-underline"
-              aria-current="page"
-              >Personagens</a
-            >
-          </li>
-          <li class="nav-item">
-            <a href="./planets.html" class="nav-link">Planetas</a>
-          </li>
-          <li class="nav-item">
-            <a href="./vehicles.html" class="nav-link">Veículos</a>
-          </li>
-        </ul>
+  <body id="catalog-site" class="catalog-page" data-bs-theme="dark">
+    <header class="ga-header ga-frame">
+      <div class="ga-brand">
+        <span class="ga-wordmark"
+          ><img
+            src="../img/Star_Wars_Logo.png"
+            alt="Star Wars"
+            width="92"
+            height="56" /></span
+        ><span class="ga-brand-name">Arquivo Galáctico</span>
+      </div>
+      <nav class="ga-tabs" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="./characters.html" aria-current="page">Personagens</a>
+        <a href="./planets.html">Planetas</a>
+        <a href="./vehicles.html">Veículos</a>
       </nav>
     </header>
-    <main class="container py-4">
+    <main class="ga-frame">
       <h1>Personagens</h1>
-      <section class="mb-4" role="search" aria-label="Busca de Personagens">
-        <label for="character-search" class="form-label">Buscar por nome</label>
-        <input id="character-search" class="form-control" type="search" />
-      </section>
+      <p class="catalog-intro">Explore os perfis de pilotos, líderes e Jedi da galáxia.</p>
+      <div class="catalog-tools" role="search" aria-label="Busca de personagens">
+        <div class="catalog-search-field">
+          <label for="character-search" class="form-label">Buscar por nome</label>
+          <input id="character-search" class="form-control" type="search" disabled />
+        </div>
+        <div>
+          <label for="character-order" class="form-label">Ordenar por</label>
+          <select id="character-order" class="form-select" disabled>
+            <option value="catalog">Ordem do catálogo</option>
+            <option value="name">Nome de A a Z</option>
+          </select>
+        </div>
+        <button id="character-clear" class="btn catalog-action" type="button" disabled>
+          Limpar busca
+        </button>
+      </div>
 
-      <section
+      <p id="character-status" class="catalog-status" role="status">Carregando personagens…</p>
+      <button id="character-retry" class="btn catalog-action mb-3" type="button" hidden>
+        Tentar novamente
+      </button>
+      <div
         id="character-list"
         class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3"
+      ></div>
+      <nav
+        class="catalog-pagination"
+        aria-label="Paginação de personagens"
+        hidden
       >
+        <div class="catalog-page-controls">
+          <button id="character-prev" type="button" class="btn catalog-action" disabled>
+            <span aria-hidden="true">←</span> Anterior
+          </button>
+          <div id="character-page-numbers" class="catalog-page-numbers" role="group" aria-label="Números de página"></div>
+          <button id="character-next" type="button" class="btn catalog-action" disabled>
+            Próxima <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <label class="catalog-page-picker" hidden>
+          Ir à página
+          <select id="character-page-select" class="form-select"></select>
+        </label>
+      </nav>
+      <template id="character-card-template">
         <div class="col">
-          <article class="card h-100">
+          <article class="card catalog-card h-100">
+            <div class="catalog-card-media">
+              <span aria-hidden="true">Retrato indisponível</span>
+              <img data-card-portrait alt="" loading="lazy" hidden />
+            </div>
             <div class="card-body">
-              <h2 class="card-title h5">Luke Skywalker</h2>
-              <dl class="mb-0">
-                <dt>Altura</dt>
-                <dd>172 cm</dd>
-                <dt>Nascimento</dt>
-                <dd class="mb-0">19 BBY</dd>
-              </dl>
+              <p class="catalog-record-id" data-card-id></p>
+              <h2 class="card-title h5" data-card-name></h2>
+              <dl class="catalog-card-facts mb-0" data-card-facts></dl>
 
               <button
                 type="button"
-                class="btn btn-outline-primary mt-3"
+                class="btn catalog-action"
                 data-bs-toggle="modal"
                 data-bs-target="#characterModal"
-                data-character="luke"
               >
-                Ver detalhes
+                Ver detalhes <span aria-hidden="true">↗</span>
               </button>
             </div>
           </article>
         </div>
-
-        <div class="col">
-          <article class="card h-100">
-            <div class="card-body">
-              <h2 class="card-title h5">Leia Organa</h2>
-              <dl class="mb-0">
-                <dt>Altura</dt>
-                <dd>150 cm</dd>
-                <dt>Nascimento</dt>
-                <dd class="mb-0">19 BBY</dd>
-              </dl>
-
-              <button
-                type="button"
-                class="btn btn-outline-primary mt-3"
-                data-bs-toggle="modal"
-                data-bs-target="#characterModal"
-                data-character="leia"
-              >
-                Ver detalhes
-              </button>
-            </div>
-          </article>
-        </div>
-
-        <div class="col">
-          <article class="card h-100">
-            <div class="card-body">
-              <h2 class="card-title h5">Darth Vader</h2>
-              <dl class="mb-0">
-                <dt>Altura</dt>
-                <dd>202 cm</dd>
-                <dt>Nascimento</dt>
-                <dd class="mb-0">41,9 BBY</dd>
-              </dl>
-
-              <button
-                type="button"
-                class="btn btn-outline-primary mt-3"
-                data-bs-toggle="modal"
-                data-bs-target="#characterModal"
-                data-character="vader"
-              >
-                Ver detalhes
-              </button>
-            </div>
-          </article>
-        </div>
-      </section>
+      </template>
     </main>
-    <footer>
-      <p>Projeto acadêmico de Construção de Interfaces Web. Dados da SWAPI.</p>
+    <footer class="ga-footer ga-frame">
+      <p>Arquivo Galáctico · Projeto acadêmico independente</p>
+      <p>
+        Dados <a href="https://swapi.dev/documentation">SWAPI</a> · Imagens
+        <a href="https://www.starwars.com/databank"
+          >Star Wars Databank / Lucasfilm</a
+        >
+        ·
+        <a href="https://commons.wikimedia.org/wiki/File:Star_Wars_Logo.svg"
+          >Crédito do logotipo</a
+        >
+      </p>
     </footer>
 
     <div
@@ -131,31 +128,30 @@
       aria-labelledby="characterModalTitle"
       aria-hidden="true"
     >
-      <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable catalog-modal">
         <div class="modal-content">
+          <img class="catalog-modal-portrait" data-modal-portrait alt="" hidden />
           <div class="modal-header">
-            <h2 class="modal-title fs-5" id="characterModalTitle">
-              Luke Skywalker
-            </h2>
-          </div>
-          <div class="modal-body">
-            <dl class="mb-0">
-              <dt>Altura</dt>
-              <dd id="characterModalHeight">172 cm</dd>
-              <dt>Nascimento</dt>
-              <dd id="characterModalBirthYear">19 BBY</dd>
-              <dt>Olhos</dt>
-              <dd class="mb-0" id="characterModalEyeColor">Azuis</dd>
-            </dl>
-          </div>
-          <div class="modal-footer">
+            <div>
+              <p class="catalog-record-id" data-modal-id></p>
+              <h2 class="modal-title" id="characterModalTitle">Detalhes do personagem</h2>
+            </div>
             <button
               type="button"
-              class="btn btn-secondary"
+              class="btn catalog-action"
               data-bs-dismiss="modal"
             >
               Fechar
             </button>
+          </div>
+          <div class="modal-body">
+            <p class="catalog-summary" data-modal-summary hidden></p>
+            <dl class="catalog-details mb-0" data-modal-facts></dl>
+            <div data-modal-sections></div>
+            <a class="catalog-source" data-modal-source hidden>
+              <span data-modal-source-label>Consultar no Databank</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </div>
@@ -167,6 +163,11 @@
       crossorigin="anonymous"
       defer
     ></script>
+    <script src="../js/swapi.js" defer></script>
+    <script src="../js/cache.js" defer></script>
+    <script src="../js/swapi-references.js" defer></script>
+    <script src="../js/databank.js" defer></script>
+    <script src="../js/catalog.js" defer></script>
     <script src="../js/characters.js" defer></script>
   </body>
 </html>
