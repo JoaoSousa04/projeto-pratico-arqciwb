@@ -20,7 +20,12 @@
             <a href="../index.html" class="nav-link">Início</a>
           </li>
           <li class="nav-item">
-            <a href="./characters.html" class="nav-link fw-semibold text-decoration-underline" aria-current="page">Personagens</a>
+            <a
+              href="./characters.html"
+              class="nav-link fw-semibold text-decoration-underline"
+              aria-current="page"
+              >Personagens</a
+            >
           </li>
           <li class="nav-item">
             <a href="./planets.html" class="nav-link">Planetas</a>
@@ -31,11 +36,137 @@
         </ul>
       </nav>
     </header>
-    <main>
+    <main class="container py-4">
       <h1>Personagens</h1>
+      <section class="mb-4" role="search" aria-label="Busca de Personagens">
+        <label for="character-search" class="form-label">Buscar por nome</label>
+        <input id="character-search" class="form-control" type="search" />
+      </section>
+
+      <section
+        id="character-list"
+        class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3"
+      >
+        <div class="col">
+          <article class="card h-100">
+            <div class="card-body">
+              <h2 class="card-title h5">Luke Skywalker</h2>
+              <dl class="mb-0">
+                <dt>Altura</dt>
+                <dd>172 cm</dd>
+                <dt>Nascimento</dt>
+                <dd class="mb-0">19 BBY</dd>
+              </dl>
+
+              <button
+                type="button"
+                class="btn btn-outline-primary mt-3"
+                data-bs-toggle="modal"
+                data-bs-target="#characterModal"
+                data-character="luke"
+              >
+                Ver detalhes
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col">
+          <article class="card h-100">
+            <div class="card-body">
+              <h2 class="card-title h5">Leia Organa</h2>
+              <dl class="mb-0">
+                <dt>Altura</dt>
+                <dd>150 cm</dd>
+                <dt>Nascimento</dt>
+                <dd class="mb-0">19 BBY</dd>
+              </dl>
+
+              <button
+                type="button"
+                class="btn btn-outline-primary mt-3"
+                data-bs-toggle="modal"
+                data-bs-target="#characterModal"
+                data-character="leia"
+              >
+                Ver detalhes
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col">
+          <article class="card h-100">
+            <div class="card-body">
+              <h2 class="card-title h5">Darth Vader</h2>
+              <dl class="mb-0">
+                <dt>Altura</dt>
+                <dd>202 cm</dd>
+                <dt>Nascimento</dt>
+                <dd class="mb-0">41,9 BBY</dd>
+              </dl>
+
+              <button
+                type="button"
+                class="btn btn-outline-primary mt-3"
+                data-bs-toggle="modal"
+                data-bs-target="#characterModal"
+                data-character="vader"
+              >
+                Ver detalhes
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
     </main>
     <footer>
       <p>Projeto acadêmico de Construção de Interfaces Web. Dados da SWAPI.</p>
     </footer>
+
+    <div
+      class="modal fade"
+      id="characterModal"
+      tabindex="-1"
+      aria-labelledby="characterModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="characterModalTitle">
+              Luke Skywalker
+            </h2>
+          </div>
+          <div class="modal-body">
+            <dl class="mb-0">
+              <dt>Altura</dt>
+              <dd id="characterModalHeight">172 cm</dd>
+              <dt>Nascimento</dt>
+              <dd id="characterModalBirthYear">19 BBY</dd>
+              <dt>Olhos</dt>
+              <dd class="mb-0" id="characterModalEyeColor">Azuis</dd>
+            </dl>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Fechar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script src="../js/characters.js" defer></script>
   </body>
 </html>
